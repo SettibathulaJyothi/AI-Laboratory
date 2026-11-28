@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d1b">
+  <title>Neural Network Playground | AI Laboratory</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <!-- HEADER -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">🧠</div>
+        <div>
+          <h1>NEURAL<span>LAB</span></h1>
+          <p>DEEP LEARNING PLAYGROUND</p>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <span class="live-indicator"></span>
+        <span>LOCAL AI ENGINE</span>
+        <span class="version">v1.0</span>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <div class="eyebrow">PROJECT 01 / DEEP LEARNING</div>
+        <h2>Explore the <span>Neural Network.</span></h2>
+        <p>Build, train and understand how artificial neurons learn patterns.</p>
+      </div>
+      <div class="hero-symbol">✳</div>
+    </section>
+
+    <!-- METRICS -->
+    <section class="metrics">
+      <div class="metric-card">
+        <span class="metric-label">TRAINING EPOCHS</span>
+        <strong id="epochMetric">0</strong>
+        <small>Total iterations</small>
+      </div>
+
+      <div class="metric-card">
+        <span class="metric-label">CURRENT LOSS</span>
+        <strong id="lossMetric">0.2500</strong>
+        <small>Mean squared error</small>
+      </div>
+
+      <div class="metric-card">
+        <span class="metric-label">ACCURACY</span>
+        <strong id="accuracyMetric">50%</strong>
+        <small>Training samples</small>
+      </div>
+
+      <div class="metric-card">
+        <span class="metric-label">NETWORK LAYERS</span>
+        <strong id="layerMetric">3</strong>
+        <small>Input + hidden + output</small>
+      </div>
+    </section>
+
+    <!-- MAIN GRID -->
+    <main class="workspace">
+
+      <!-- NETWORK VISUALIZATION -->
+      <section class="panel network-panel">
+        <div class="panel-heading">
+          <div>
+            <div class="section-tag">01 / VISUALIZATION</div>
+            <h3>Network Architecture</h3>
+            <p>Watch information travel through the neurons.</p>
+          </div>
+          <span class="status-pill" id="networkStatus">READY</span>
+        </div>
+
+        <div class="network-legend">
+          <span><i class="legend-dot input-dot"></i> Input</span>
+          <span><i class="legend-dot hidden-dot"></i> Hidden</span>
+          <span><i class="legend-dot output-dot"></i> Output</span>
+          <span><i class="legend-line positive"></i> Positive weight</span>
+          <span><i class="legend-line negative"></i> Negative weight</span>
+        </div>
+
+        <div class="network-canvas-wrap">
+          <canvas id="networkCanvas"></canvas>
+        </div>
+
+        <div class="architecture-label" id="architectureLabel">
+          2 → 4 → 1
+        </div>
+
+        <div class="network-note">
+          <span>●</span>
+          Connection thickness represents weight magnitude.
+          Connection color represents weight direction.
+        </div>
+      </section>
+
+      <!-- CONTROL PANEL -->
+      <section class="panel controls-panel">
+        <div class="panel-heading">
+          <div>
+            <div class="section-tag">02 / CONFIGURATION</div>
+            <h3>Network Controls</h3>
+            <p>Customize your neural network.</p>
+          </div>
+          <span class="control-icon">⚙</span>
+        </div>
+
+        <div class="control-group">
+          <label>Hidden layers <strong id="hiddenValue">1</strong></label>
+          <input type="range" id="hiddenLayers" min="1" max="3" value="1">
+          <div class="range-labels">
+            <span>1 layer</span>
+            <span>3 layers</span>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label>Neurons per hidden layer <strong id="neuronValue">4</strong></label>
+          <input type="range" id="neurons" min="2" max="10" value="4">
+          <div class="range-labels">
+            <span>2 neurons</span>
+            <span>10 neurons</span>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label>Activation function</label>
+          <select id="activation">
+            <option value="sigmoid">Sigmoid</option>
+            <option value="relu">ReLU</option>
+            <option value="tanh">Tanh</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label>Learning rate <strong id="lrValue">0.50</strong></label>
+          <input type="range" id="learningRate" min="0.01" max="1" step="0.01" value="0.5">
+          <div class="range-labels">
+            <span>0.01</span>
+            <span>1.00</span>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label>Epochs per training run</label>
+          <select id="epochs">
+            <option value="100">100 epochs</option>
+            <option value="500">500 epochs</option>
+            <option value="1000" selected>1,000 epochs</option>
+            <option value="3000">3,000 epochs</option>
+            <option value="5000">5,000 epochs</option>
+          </select>
+        </div>
+
+        <button class="primary-btn" id="trainBtn">
+          <span>▶</span> Train Neural Network
+        </button>
+
+        <button class="secondary-btn" id="stepBtn">
+          ↗ Train 1 Epoch
+        </button>
+
+        <button class="reset-btn" id="resetBtn">
+          ↻ Reset Network
+        </button>
+
+        <p class="control-hint">Changing architecture or activation resets learned weights.</p>
+      </section>
+
+      <!-- LOSS GRAPH -->
+      <section class="panel graph-panel">
+        <div class="panel-heading">
+          <div>
+            <div class="section-tag">03 / TRAINING ANALYSIS</div>
+            <h3>Learning Curve</h3>
+            <p>Observe how the network reduces its prediction error.</p>
+          </div>
+          <span class="graph-icon">⌁</span>
+        </div>
+
+        <div class="chart-wrap">
+          <canvas id="lossCanvas"></canvas>
+        </div>
+
+        <div class="graph-footer">
+          <span><i class="legend-line loss-line"></i> Training loss</span>
+          <strong id="graphLoss">Waiting for training...</strong>
+        </div>
+      </section>
+
+      <!-- PREDICTION -->
+      <section class="panel prediction-panel">
+        <div class="panel-heading">
+          <div>
+            <div class="section-tag">04 / EXPERIMENT</div>
+            <h3>Test Your Network</h3>
+            <p>Give the neural network new inputs.</p>
+          </div>
+          <span class="prediction-icon">⌘</span>
+        </div>
+
+        <div class="input-experiment">
+          <div class="input-field">
+            <label>Input X1</label>
+            <select id="inputX1">
+              <option value="0">0</option>
+              <option value="1">1</option>
+            </select>
+          </div>
+
+          <div class="input-field">
+            <label>Input X2</label>
+            <select id="inputX2">
+              <option value="0">0</option>
+              <option value="1" selected>1</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="secondary-btn predict-btn" id="predictBtn">
+          Generate Prediction →
+        </button>
+
+        <div class="prediction-result">
+          <span class="result-label">NETWORK OUTPUT</span>
+          <strong id="predictionValue">—</strong>
+          <span id="predictionClass">Train the network first</span>
+        </div>
+
+        <div class="prediction-explanation">
+          <div class="explanation-dot"></div>
+          <p id="predictionExplanation">
+            The network will calculate an output using its current weights and biases.
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- XOR DATASET -->
+    <section class="panel dataset-panel">
+      <div class="panel-heading">
+        <div>
+          <div class="section-tag">05 / TRAINING DATA</div>
+          <h3>XOR Dataset</h3>
+          <p>Our neural network will learn this non-linear pattern.</p>
+        </div>
+        <span class="dataset-badge">4 SAMPLES</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Sample</th>
+              <th>Input X1</th>
+              <th>Input X2</th>
+              <th>Expected output</th>
+              <th>Pattern</th>
+            </tr>
+          </thead>
+          <tbody id="datasetBody">
+            <tr><td>01</td><td>0</td><td>0</td><td>0</td><td><span class="class-zero">CLASS 0</span></td></tr>
+            <tr><td>02</td><td>0</td><td>1</td><td>1</td><td><span class="class-one">CLASS 1</span></td></tr>
+            <tr><td>03</td><td>1</td><td>0</td><td>1</td><td><span class="class-one">CLASS 1</span></td></tr>
+            <tr><td>04</td><td>1</td><td>1</td><td>0</td><td><span class="class-zero">CLASS 0</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- LEARNING NOTE -->
+    <section class="learning-section">
+      <div class="learning-icon">💡</div>
+      <div>
+        <div class="section-tag">LEARNING CORNER</div>
+        <h3>Why do we need hidden layers?</h3>
+        <p>
+          A single-layer neural network cannot learn the XOR pattern using
+          a linear decision boundary. Hidden layers allow the network to
+          learn more complex relationships between inputs and outputs.
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-brand">NEURAL<span>LAB</span></div>
+      <p>Interactive Deep Learning Education Project</p>
+      <p>Built with HTML · CSS · JavaScript</p>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
