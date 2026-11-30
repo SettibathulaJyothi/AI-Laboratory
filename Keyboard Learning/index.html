@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090e20">
+  <title>Keyboard Learning Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-icon">⌨</div>
+    <div>
+      <h2>KEYBOARD <span>LAB</span></h2>
+      <small>COMPUTER FUNDAMENTALS</small>
+    </div>
+  </div>
+  <div class="top-status">
+    <span class="status-dot"></span> Interactive Learning
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="hero-tag">LEARNING MODULE 01</div>
+    <h1>Explore the <span>Keyboard</span></h1>
+    <p>Discover how different keys work. Explore, experiment and learn!</p>
+    <div class="hero-stats">
+      <div><strong>7</strong><small>Key Groups</small></div>
+      <div><strong>4</strong><small>Learning Modes</small></div>
+      <div><strong>∞</strong><small>Possibilities</small></div>
+    </div>
+  </section>
+
+  <nav class="tabs">
+    <button class="tab active" data-page="explorer">⌨ Explorer</button>
+    <button class="tab" data-page="learn">📖 Learn</button>
+    <button class="tab" data-page="practice">✍ Practice</button>
+    <button class="tab" data-page="quiz">🧠 Quiz</button>
+  </nav>
+
+  <!-- EXPLORER -->
+  <section class="page active" id="explorer">
+
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">INTERACTIVE KEYBOARD</span>
+        <h2>Explore the Keys</h2>
+        <p>Select a key to discover what it does.</p>
+      </div>
+      <div class="live-indicator">● LIVE EXPLORER</div>
+    </div>
+
+    <div class="category-filters" id="categoryFilters">
+      <button class="filter active" data-filter="all">All Keys</button>
+      <button class="filter" data-filter="function">Function</button>
+      <button class="filter" data-filter="control">Control</button>
+      <button class="filter" data-filter="command">Command</button>
+      <button class="filter" data-filter="navigation">Navigation</button>
+      <button class="filter" data-filter="windows">Windows</button>
+      <button class="filter" data-filter="punctuation">Punctuation</button>
+      <button class="filter" data-filter="numeric">Numeric</button>
+    </div>
+
+    <div class="keyboard-panel">
+      <div class="keyboard-label">
+        <span>DESKTOP KEYBOARD</span>
+        <span>Click any key ↗</span>
+      </div>
+      <div class="keyboard-scroll">
+        <div class="keyboard" id="keyboard"></div>
+      </div>
+      <div class="keyboard-legend">
+        <span><i class="legend-dot function"></i> Function</span>
+        <span><i class="legend-dot control"></i> Control</span>
+        <span><i class="legend-dot command"></i> Command</span>
+        <span><i class="legend-dot navigation"></i> Navigation</span>
+        <span><i class="legend-dot windows"></i> Windows</span>
+        <span><i class="legend-dot punctuation"></i> Punctuation</span>
+        <span><i class="legend-dot numeric"></i> Numeric</span>
+      </div>
+    </div>
+
+    <div class="key-info" id="keyInfo">
+      <div class="key-symbol" id="infoSymbol">?</div>
+      <div class="key-details">
+        <span class="eyebrow" id="infoCategory">KEY INFORMATION</span>
+        <h3 id="infoTitle">Select a Key</h3>
+        <p id="infoDescription">Click any key on the keyboard to learn about its purpose and function.</p>
+        <div class="example" id="infoExample">
+          <strong>TRY IT:</strong> Select a key to see an example.
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- LEARN -->
+  <section class="page" id="learn">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">KNOW YOUR KEYBOARD</span>
+        <h2>Learning Corner</h2>
+        <p>Understand the important keys and their uses.</p>
+      </div>
+    </div>
+
+    <div class="learning-grid" id="learningGrid"></div>
+
+    <div class="learning-note">
+      <span>💡</span>
+      <div>
+        <strong>Remember!</strong>
+        <p>Some keys work independently, while others work together with other keys to perform special operations.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRACTICE -->
+  <section class="page" id="practice">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">HANDS-ON ACTIVITY</span>
+        <h2>Typing Practice</h2>
+        <p>Improve your keyboard skills by typing the given text.</p>
+      </div>
+    </div>
+
+    <div class="practice-card">
+      <div class="practice-top">
+        <span class="eyebrow">YOUR CHALLENGE</span>
+        <span class="level" id="practiceLevel">LEVEL 01</span>
+      </div>
+
+      <div class="target-text" id="targetText">
+        The keyboard is an input device.
+      </div>
+
+      <textarea id="typingInput" placeholder="Start typing the sentence here..." spellcheck="false"></textarea>
+
+      <div class="practice-stats">
+        <div><strong id="accuracy">100%</strong><small>Accuracy</small></div>
+        <div><strong id="typedCount">0</strong><small>Characters</small></div>
+        <div><strong id="timer">0s</strong><small>Time</small></div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="typingProgress"></div>
+      </div>
+
+      <div class="practice-message" id="practiceMessage">
+        Start typing to begin your challenge!
+      </div>
+
+      <div class="practice-actions">
+        <button class="primary-btn" id="nextPractice">Next Challenge →</button>
+        <button class="secondary-btn" id="resetPractice">↻ Reset</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="page" id="quiz">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">TEST YOUR KNOWLEDGE</span>
+        <h2>Keyboard Challenge</h2>
+        <p>Let's see how much you have learned!</p>
+      </div>
+    </div>
+
+    <div class="quiz-card" id="quizCard">
+      <div class="quiz-top">
+        <span class="eyebrow">KNOWLEDGE CHECK</span>
+        <span class="level" id="questionCount">QUESTION 1 / 10</span>
+      </div>
+
+      <div class="quiz-progress">
+        <div id="quizProgress"></div>
+      </div>
+
+      <div class="question-number" id="questionNumber">01</div>
+      <h3 id="questionText">Which key is used to move to the next line?</h3>
+
+      <div class="options" id="options"></div>
+
+      <div class="quiz-feedback" id="quizFeedback"></div>
+
+      <button class="primary-btn quiz-next" id="nextQuestion" disabled>
+        Check Answer
+      </button>
+    </div>
+
+    <div class="quiz-result hidden" id="quizResult">
+      <div class="result-icon">🏆</div>
+      <span class="eyebrow">CHALLENGE COMPLETED</span>
+      <h2 id="resultTitle">Well Done!</h2>
+      <div class="result-score" id="resultScore">8/10</div>
+      <p id="resultMessage">Great work! Keep learning.</p>
+      <button class="primary-btn" id="restartQuiz">↻ Try Again</button>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-brand">KEYBOARD LAB</div>
+  <p>Learn • Explore • Practise • Master</p>
+  <small>Educational Computer Fundamentals Project</small>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
