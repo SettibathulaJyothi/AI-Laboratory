@@ -1,0 +1,517 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10172b">
+  <title>NLP Explorer | Language Intelligence Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-icon">N</div>
+    <div>
+      <h2>NLP<span>EXPLORER</span></h2>
+      <small>LANGUAGE INTELLIGENCE LAB</small>
+    </div>
+  </div>
+
+  <div class="top-info">
+    <span class="live-dot"></span>
+    Interactive Learning Environment
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <div class="hero-content">
+      <span class="eyebrow">ARTIFICIAL INTELLIGENCE / NLP</span>
+      <h1>How does a computer <span>understand</span> language?</h1>
+      <p>
+        Explore the five stages of Natural Language Processing.
+        Experiment with words, grammar, meaning and context.
+      </p>
+
+      <div class="hero-buttons">
+        <button class="primary-btn" id="startBtn">
+          Start Exploring <span>→</span>
+        </button>
+        <span class="duration">✦ 5 Interactive Stages</span>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="orbit orbit-one"></div>
+      <div class="orbit orbit-two"></div>
+      <div class="brain">NLP</div>
+      <span class="float-word word-one">Words</span>
+      <span class="float-word word-two">Meaning</span>
+      <span class="float-word word-three">Context</span>
+      <span class="float-word word-four">Grammar</span>
+    </div>
+  </section>
+
+  <section class="journey-section" id="journey">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">YOUR LEARNING JOURNEY</span>
+        <h2>Five stages of NLP</h2>
+        <p>Follow the journey from words to complete understanding.</p>
+      </div>
+      <div class="progress-box">
+        <span id="progressText">0 / 5 completed</span>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage-navigation">
+      <button class="stage-btn active" data-stage="0">
+        <span class="stage-number">01</span>
+        <span class="stage-label">Lexical<small>Words</small></span>
+      </button>
+
+      <button class="stage-btn" data-stage="1">
+        <span class="stage-number">02</span>
+        <span class="stage-label">Syntactic<small>Grammar</small></span>
+      </button>
+
+      <button class="stage-btn" data-stage="2">
+        <span class="stage-number">03</span>
+        <span class="stage-label">Semantic<small>Meaning</small></span>
+      </button>
+
+      <button class="stage-btn" data-stage="3">
+        <span class="stage-number">04</span>
+        <span class="stage-label">Discourse<small>Context</small></span>
+      </button>
+
+      <button class="stage-btn" data-stage="4">
+        <span class="stage-number">05</span>
+        <span class="stage-label">Pragmatic<small>Intention</small></span>
+      </button>
+    </div>
+  </section>
+
+  <section class="workspace">
+
+    <div class="workspace-heading">
+      <div>
+        <span class="eyebrow" id="stageEyebrow">STAGE 01 / WORD ANALYSIS</span>
+        <h2 id="stageTitle">Lexical Analysis</h2>
+        <p id="stageDescription">
+          Break a sentence into individual words and understand its structure.
+        </p>
+      </div>
+      <span class="stage-badge" id="stageBadge">01 / 05</span>
+    </div>
+
+    <!-- STAGE 1: LEXICAL -->
+
+    <div class="stage-content active" id="lexical">
+
+      <div class="concept-card">
+        <div class="concept-icon cyan">Aa</div>
+        <div>
+          <h3>What is Lexical Analysis?</h3>
+          <p>
+            In this stage, an AI system identifies and analyses the
+            structure of words. It converts text into smaller units
+            such as sentences and words using lexical analysis.
+          </p>
+        </div>
+      </div>
+
+      <div class="lab-card">
+        <div class="lab-heading">
+          <div>
+            <span class="lab-label">EXPERIMENT 01</span>
+            <h3>Sentence to Words</h3>
+          </div>
+          <span class="experiment-icon">✦</span>
+        </div>
+
+        <label for="lexicalInput">Enter your sentence</label>
+        <textarea id="lexicalInput" rows="3">The agile deer leaped over the sluggish bear.</textarea>
+
+        <div class="sample-row">
+          <span>Try:</span>
+          <button class="sample-btn" data-input="lexicalInput"
+            data-text="Artificial intelligence is transforming the world.">AI example</button>
+          <button class="sample-btn" data-input="lexicalInput"
+            data-text="Students are learning natural language processing.">Student example</button>
+        </div>
+
+        <button class="action-btn" id="tokenizeBtn">
+          Analyze Sentence →
+        </button>
+
+        <div class="output-area" id="lexicalOutput">
+          <div class="output-title">
+            <span>WORD BREAKDOWN</span>
+            <span class="output-count" id="wordCount">0 words</span>
+          </div>
+          <div class="token-container" id="tokens">
+            <span class="empty-message">Your individual words will appear here.</span>
+          </div>
+          <div class="token-info" id="tokenInfo">
+            Click a word to explore it.
+          </div>
+        </div>
+      </div>
+
+      <div class="learning-note">
+        <span>💡</span>
+        <div>
+          <strong>Remember</strong>
+          <p>Lexical analysis focuses on identifying individual words and their structure.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STAGE 2: SYNTAX -->
+
+    <div class="stage-content" id="syntactic">
+
+      <div class="concept-card">
+        <div class="concept-icon purple">Aa</div>
+        <div>
+          <h3>What is Syntactic Analysis?</h3>
+          <p>
+            Words are arranged according to the grammar of a language.
+            This stage checks the grammatical relationships between words.
+          </p>
+        </div>
+      </div>
+
+      <div class="lab-card">
+        <div class="lab-heading">
+          <div>
+            <span class="lab-label">EXPERIMENT 02</span>
+            <h3>Grammar Detective</h3>
+          </div>
+          <span class="experiment-icon">⌘</span>
+        </div>
+
+        <p class="instruction">
+          Select a sentence and check whether its word order follows
+          the expected grammatical structure.
+        </p>
+
+        <div class="sentence-choice">
+          <button class="choice-btn selected" data-syntax="wrong">
+            <span class="choice-indicator">01</span>
+            <span>The agile deer over leaped the sluggish bear.</span>
+          </button>
+
+          <button class="choice-btn" data-syntax="right">
+            <span class="choice-indicator">02</span>
+            <span>The agile deer leaped over the sluggish bear.</span>
+          </button>
+        </div>
+
+        <div class="grammar-preview">
+          <span class="preview-label">SELECTED SENTENCE</span>
+          <div id="grammarSentence">
+            The agile deer <span class="error-word">over leaped</span>
+            the sluggish bear.
+          </div>
+        </div>
+
+        <button class="action-btn" id="grammarBtn">Check Grammar →</button>
+
+        <div class="result-panel" id="grammarResult">
+          <div class="result-symbol">?</div>
+          <div>
+            <strong>Ready for analysis?</strong>
+            <p>Choose a sentence and click Check Grammar.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="learning-note">
+        <span>💡</span>
+        <div>
+          <strong>Remember</strong>
+          <p>Syntactic analysis checks grammar and the arrangement of words in a sentence.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STAGE 3: SEMANTIC -->
+
+    <div class="stage-content" id="semantic">
+
+      <div class="concept-card">
+        <div class="concept-icon pink">◈</div>
+        <div>
+          <h3>What is Semantic Analysis?</h3>
+          <p>
+            Semantic analysis checks the meaningfulness of text
+            and extracts its logical meaning. It checks whether
+            a sentence makes sense.
+          </p>
+        </div>
+      </div>
+
+      <div class="lab-card">
+        <div class="lab-heading">
+          <div>
+            <span class="lab-label">EXPERIMENT 03</span>
+            <h3>Does It Make Sense?</h3>
+          </div>
+          <span class="experiment-icon">◉</span>
+        </div>
+
+        <p class="instruction">
+          Both sentences use similar words. Find the sentence
+          that expresses the correct meaning.
+        </p>
+
+        <div class="meaning-options">
+          <button class="meaning-btn" data-meaning="wrong">
+            <span class="meaning-tag">SENTENCE A</span>
+            <span class="meaning-text">The agile deer <b>over leaped</b> the sluggish bear.</span>
+            <span class="meaning-status">?</span>
+          </button>
+
+          <button class="meaning-btn" data-meaning="right">
+            <span class="meaning-tag">SENTENCE B</span>
+            <span class="meaning-text">The agile deer <b>leaped over</b> the sluggish bear.</span>
+            <span class="meaning-status">?</span>
+          </button>
+        </div>
+
+        <button class="action-btn" id="meaningBtn">Analyze Meaning →</button>
+
+        <div class="result-panel" id="meaningResult">
+          <div class="result-symbol">?</div>
+          <div>
+            <strong>Which sentence makes sense?</strong>
+            <p>Select a sentence to begin.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="learning-note">
+        <span>💡</span>
+        <div>
+          <strong>Remember</strong>
+          <p>Semantic analysis focuses on the logical meaning of a sentence.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STAGE 4: DISCOURSE -->
+
+    <div class="stage-content" id="discourse">
+
+      <div class="concept-card">
+        <div class="concept-icon red">↔</div>
+        <div>
+          <h3>What is Discourse Integration?</h3>
+          <p>
+            The meaning of a sentence is understood using the
+            meaning of preceding and succeeding sentences.
+            Context helps connect ideas.
+          </p>
+        </div>
+      </div>
+
+      <div class="lab-card">
+        <div class="lab-heading">
+          <div>
+            <span class="lab-label">EXPERIMENT 04</span>
+            <h3>Follow the Story</h3>
+          </div>
+          <span class="experiment-icon">⌁</span>
+        </div>
+
+        <p class="instruction">
+          Look at the two sentences. What does the word
+          "it" refer to?
+        </p>
+
+        <div class="story-box">
+          <div class="story-step">
+            <span class="story-number">01</span>
+            <div>
+              <small>PREVIOUS SENTENCE</small>
+              <p>The agile deer leaped over the sluggish bear.</p>
+            </div>
+          </div>
+
+          <div class="story-connector"></div>
+
+          <div class="story-step highlight-story">
+            <span class="story-number">02</span>
+            <div>
+              <small>NEXT SENTENCE</small>
+              <p>Then <b>it</b> went into the hedges.</p>
+            </div>
+          </div>
+        </div>
+
+        <h4 class="question-heading">What does "it" refer to?</h4>
+
+        <div class="answer-options">
+          <button class="answer-btn" data-discourse="deer">The deer</button>
+          <button class="answer-btn" data-discourse="bear">The bear</button>
+          <button class="answer-btn" data-discourse="hedges">The hedges</button>
+        </div>
+
+        <div class="result-panel" id="discourseResult">
+          <div class="result-symbol">?</div>
+          <div>
+            <strong>Think about the story!</strong>
+            <p>Choose the word that connects the two sentences.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="learning-note">
+        <span>💡</span>
+        <div>
+          <strong>Remember</strong>
+          <p>Discourse integration connects sentences to understand their relationship and context.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STAGE 5: PRAGMATIC -->
+
+    <div class="stage-content" id="pragmatic">
+
+      <div class="concept-card">
+        <div class="concept-icon orange">✧</div>
+        <div>
+          <h3>What is Pragmatic Analysis?</h3>
+          <p>
+            Pragmatic analysis uses real-world knowledge and
+            context to understand the intended meaning behind
+            an expression.
+          </p>
+        </div>
+      </div>
+
+      <div class="lab-card">
+        <div class="lab-heading">
+          <div>
+            <span class="lab-label">EXPERIMENT 05</span>
+            <h3>Beyond the Words</h3>
+          </div>
+          <span class="experiment-icon">✦</span>
+        </div>
+
+        <div class="conversation">
+          <div class="chat-bubble">
+            <small>PERSON A</small>
+            "Hang on, I will see you in a while."
+          </div>
+          <div class="chat-decoration">↘</div>
+          <div class="chat-question">
+            What is the speaker actually trying to say?
+          </div>
+        </div>
+
+        <div class="answer-options pragmatic-options">
+          <button class="answer-btn" data-pragmatic="correct">
+            Wait a moment, I will be back to see you later.
+          </button>
+          <button class="answer-btn" data-pragmatic="wrong">
+            Someone needs to hang on to something.
+          </button>
+        </div>
+
+        <div class="result-panel" id="pragmaticResult">
+          <div class="result-symbol">?</div>
+          <div>
+            <strong>Discover the intended meaning!</strong>
+            <p>Choose what the speaker really means.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="learning-note">
+        <span>💡</span>
+        <div>
+          <strong>Remember</strong>
+          <p>Pragmatic analysis understands what a speaker intends, not just the literal meaning of words.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="workspace-footer">
+      <button class="secondary-btn" id="resetBtn">↻ Reset Stage</button>
+      <div class="navigation-buttons">
+        <button class="secondary-btn" id="previousBtn">← Previous</button>
+        <button class="primary-btn" id="nextBtn">Next Stage →</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- SUMMARY -->
+
+  <section class="summary-section">
+    <span class="eyebrow">THE COMPLETE JOURNEY</span>
+    <h2>From words to understanding</h2>
+    <p>Each stage contributes to understanding human language.</p>
+
+    <div class="summary-flow">
+      <div><b>01</b><strong>Lexical</strong><small>Identify words</small></div>
+      <span>→</span>
+      <div><b>02</b><strong>Syntactic</strong><small>Check grammar</small></div>
+      <span>→</span>
+      <div><b>03</b><strong>Semantic</strong><small>Find meaning</small></div>
+      <span>→</span>
+      <div><b>04</b><strong>Discourse</strong><small>Connect sentences</small></div>
+      <span>→</span>
+      <div><b>05</b><strong>Pragmatic</strong><small>Understand intent</small></div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+
+  <section class="quiz-section">
+    <div class="quiz-heading">
+      <span class="eyebrow">TEST YOUR UNDERSTANDING</span>
+      <h2>NLP Knowledge Check</h2>
+      <p>Let's see what you have learned!</p>
+    </div>
+
+    <div class="quiz-card">
+      <div class="quiz-top">
+        <span id="quizNumber">QUESTION 01 / 05</span>
+        <span id="quizScore">Score: 0</span>
+      </div>
+
+      <div class="quiz-progress">
+        <div id="quizProgress"></div>
+      </div>
+
+      <h3 id="quizQuestion">Which stage breaks text into individual words?</h3>
+      <div id="quizOptions" class="quiz-options"></div>
+
+      <div id="quizFeedback" class="quiz-feedback"></div>
+
+      <button class="action-btn" id="quizNextBtn" disabled>Next Question →</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-brand">NLP EXPLORER <span>✦</span></div>
+    <p>An interactive educational project for learning Artificial Intelligence.</p>
+    <small>Learn • Explore • Experiment</small>
+  </footer>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
