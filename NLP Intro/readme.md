@@ -1,1 +1,1 @@
-https://settibathulajyothi.github.io/AI-Laboratory/Neural%20Network%20Playground
+https://settibathulajyothi.github.io/AI-Laboratory/NLP%20Intro
