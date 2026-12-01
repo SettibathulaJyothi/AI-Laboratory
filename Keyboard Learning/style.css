@@ -237,6 +237,8 @@ main {
   border-color: var(--blue);
 }
 
+/* KEYBOARD OUTER PANEL */
+
 .keyboard-panel {
   background: linear-gradient(145deg, #131f36, #0e172b);
   border: 1px solid var(--border);
@@ -258,28 +260,70 @@ main {
   color: var(--blue);
 }
 
+/* HORIZONTAL KEYBOARD LAYOUT */
+
 .keyboard-scroll {
   overflow-x: auto;
   padding: 5px 2px 16px;
 }
 
 .keyboard {
-  min-width: 760px;
+  min-width: 950px;
   padding: 15px;
   background: #202c41;
   border: 2px solid #42516a;
   border-radius: 13px;
+  box-shadow: 0 12px 25px #0005;
+}
+
+/* Three separate columns */
+
+.keyboard-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 125px 185px;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.main-board {
   display: flex;
   flex-direction: column;
   gap: 7px;
-  box-shadow: 0 12px 25px #0005;
+  min-width: 0;
 }
+
+.side-board {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 7px;
+}
+
+.numpad {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 7px;
+}
+
+/* Rows */
 
 .key-row {
   display: flex;
   gap: 5px;
   justify-content: center;
 }
+
+.main-board .key-row {
+  flex: 1;
+}
+
+.side-board .key-row,
+.numpad .key-row {
+  flex: 1;
+}
+
+/* Individual keys */
 
 .key {
   flex: 1;
@@ -293,7 +337,6 @@ main {
   font-size: 10px;
   font-weight: 600;
   transition: .18s;
-  position: relative;
 }
 
 .key:hover {
@@ -325,6 +368,12 @@ main {
   flex: 5;
 }
 
+.key.double {
+  flex: 2;
+}
+
+/* Category colours */
+
 .key.function { border-top: 3px solid #aa8bff; }
 .key.control { border-top: 3px solid #ff708d; }
 .key.command { border-top: 3px solid #43c9ff; }
@@ -332,6 +381,22 @@ main {
 .key.windows { border-top: 3px solid #4de1ae; }
 .key.punctuation { border-top: 3px solid #c7e56b; }
 .key.numeric { border-top: 3px solid #f4cf5b; }
+
+/* Numeric keypad */
+
+.numpad .key {
+  height: 43px;
+}
+
+.numpad .key-row {
+  min-height: 43px;
+}
+
+.numpad .key.double {
+  flex: 2;
+}
+
+/* Legend */
 
 .keyboard-legend {
   display: flex;
@@ -361,6 +426,8 @@ main {
 .legend-dot.windows { background: #4de1ae; }
 .legend-dot.punctuation { background: #c7e56b; }
 .legend-dot.numeric { background: #f4cf5b; }
+
+/* KEY INFORMATION */
 
 .key-info {
   margin-top: 20px;
@@ -412,7 +479,7 @@ main {
   color: var(--blue);
 }
 
-/* LEARNING */
+/* LEARNING CORNER */
 
 .learning-grid {
   display: grid;
@@ -486,7 +553,7 @@ main {
   margin-top: 5px;
 }
 
-/* PRACTICE */
+/* TYPING PRACTICE */
 
 .practice-card, .quiz-card, .quiz-result {
   max-width: 760px;
@@ -719,6 +786,8 @@ main {
   display: none !important;
 }
 
+/* FOOTER */
+
 footer {
   margin-top: 70px;
   padding: 35px 15px;
@@ -744,6 +813,8 @@ footer small {
   font-size: 10px;
 }
 
+/* RESPONSIVE */
+
 @media(max-width:700px) {
   .topbar { padding: 0 4%; }
   .top-status { font-size: 10px; }
@@ -755,6 +826,7 @@ footer small {
   .section-heading h2 { font-size: 21px; }
   .learning-grid { grid-template-columns: 1fr; }
   .keyboard-panel { padding: 12px; }
+  .keyboard { min-width: 950px; }
   .key-info { padding: 17px; gap: 12px; }
   .key-symbol { min-width: 48px; height: 48px; font-size: 18px; }
   .practice-card, .quiz-card, .quiz-result { padding: 19px; }

@@ -1,7 +1,6 @@
 
 /* =====================================
    KEYBOARD LEARNING LAB
-   Interactive JavaScript
 ===================================== */
 
 // ---------- NAVIGATION ----------
@@ -22,7 +21,9 @@ tabs.forEach(tab => {
 
 // ---------- KEYBOARD DATA ----------
 
-const keyboardRows = [
+// MAIN KEYBOARD - LEFT SIDE
+
+const mainRows = [
   [
     ["Esc", "control"],
     ["F1", "function"], ["F2", "function"],
@@ -30,35 +31,28 @@ const keyboardRows = [
     ["F5", "function"], ["F6", "function"],
     ["F7", "function"], ["F8", "function"],
     ["F9", "function"], ["F10", "function"],
-    ["F11", "function"], ["F12", "function"],
-    ["PrtSc", "command"], ["Scroll", "command"],
-    ["Pause", "command"]
+    ["F11", "function"], ["F12", "function"]
   ],
   [
     ["`", "punctuation"], ["1", ""], ["2", ""],
     ["3", ""], ["4", ""], ["5", ""], ["6", ""],
     ["7", ""], ["8", ""], ["9", ""], ["0", ""],
     ["-", "punctuation"], ["=", "punctuation"],
-    ["Backspace", "control", "wide"],
-    ["Insert", "command"], ["Home", "navigation"],
-    ["PgUp", "navigation"]
+    ["Backspace", "control", "wide"]
   ],
   [
     ["Tab", "control", "wide"],
     ["Q", ""], ["W", ""], ["E", ""], ["R", ""],
     ["T", ""], ["Y", ""], ["U", ""], ["I", ""],
     ["O", ""], ["P", ""], ["[", "punctuation"],
-    ["]", "punctuation"], ["\\", "punctuation", "wide"],
-    ["Delete", "command"], ["End", "navigation"],
-    ["PgDn", "navigation"]
+    ["]", "punctuation"], ["\\", "punctuation"]
   ],
   [
     ["Caps Lock", "control", "wide"],
     ["A", ""], ["S", ""], ["D", ""], ["F", ""],
     ["G", ""], ["H", ""], ["J", ""], ["K", ""],
     ["L", ""], [";", "punctuation"],
-    ["'", "punctuation"],
-    ["Enter", "control", "extra-wide"]
+    ["'", "punctuation"], ["Enter", "control", "wide"]
   ],
   [
     ["Shift", "control", "extra-wide"],
@@ -74,24 +68,77 @@ const keyboardRows = [
     ["Alt", "control", "wide"],
     ["Space", "control", "space"],
     ["Alt", "control", "wide"],
-    ["Ctrl", "control", "wide"],
-    ["←", "navigation"],
-    ["↓", "navigation"],
-    ["↑", "navigation"],
-    ["→", "navigation"]
-  ],
-  [
-    ["Num", "numeric"], ["7", "numeric"],
-    ["8", "numeric"], ["9", "numeric"],
-    ["4", "numeric"], ["5", "numeric"],
-    ["6", "numeric"], ["1", "numeric"],
-    ["2", "numeric"], ["3", "numeric"],
-    ["0", "numeric"], [".", "numeric"],
-    ["/", "numeric"], ["*", "numeric"],
-    ["-", "numeric"], ["+", "numeric"],
-    ["Enter", "numeric"]
+    ["Ctrl", "control", "wide"]
   ]
 ];
+
+
+// COMMAND AND NAVIGATION - MIDDLE
+
+const sideRows = [
+  [
+    ["PrtSc", "command"],
+    ["Scroll", "command"],
+    ["Pause", "command"]
+  ],
+  [
+    ["Insert", "command"],
+    ["Home", "navigation"],
+    ["PgUp", "navigation"]
+  ],
+  [
+    ["Delete", "command"],
+    ["End", "navigation"],
+    ["PgDn", "navigation"]
+  ],
+  [],
+  [
+    ["", ""],
+    ["↑", "navigation"],
+    ["", ""]
+  ],
+  [
+    ["←", "navigation"],
+    ["↓", "navigation"],
+    ["→", "navigation"]
+  ]
+];
+
+
+// NUMERIC KEYPAD - RIGHT SIDE
+
+const numRows = [
+  [
+    ["Num", "numeric"],
+    ["/", "numeric"],
+    ["*", "numeric"],
+    ["-", "numeric"]
+  ],
+  [
+    ["7", "numeric"],
+    ["8", "numeric"],
+    ["9", "numeric"],
+    ["+", "numeric", "double"]
+  ],
+  [
+    ["4", "numeric"],
+    ["5", "numeric"],
+    ["6", "numeric"]
+  ],
+  [
+    ["1", "numeric"],
+    ["2", "numeric"],
+    ["3", "numeric"],
+    ["Enter", "numeric", "double"]
+  ],
+  [
+    ["0", "numeric", "double"],
+    [".", "numeric"]
+  ]
+];
+
+
+// ---------- KEY INFORMATION ----------
 
 const keyDescriptions = {
   "Esc": {
@@ -259,7 +306,7 @@ const keyDescriptions = {
   "Home": {
     title: "Home Key",
     category: "Navigation Key",
-    description: "Home moves the cursor to the beginning of a line or to the beginning of a document, depending on the application.",
+    description: "Home moves the cursor to the beginning of a line or document, depending on the application.",
     example: "Press Home to move to the beginning of a line."
   },
   "End": {
@@ -309,12 +356,6 @@ const keyDescriptions = {
     category: "Numeric Keypad",
     description: "Num Lock switches the numeric keypad between number-entry mode and other navigation functions on many keyboards.",
     example: "Turn Num Lock on to type numbers using the numeric keypad."
-  },
-  "Space": {
-    title: "Spacebar",
-    category: "Control Key",
-    description: "The Spacebar inserts a blank space between words.",
-    example: "Use it to separate words."
   }
 };
 
@@ -323,30 +364,53 @@ const keyDescriptions = {
 
 const keyboard = document.getElementById("keyboard");
 
-keyboardRows.forEach((row, rowIndex) => {
-  const rowElement = document.createElement("div");
-  rowElement.className = "key-row";
+keyboard.innerHTML = `
+  <div class="keyboard-layout">
+    <div class="main-board" id="mainBoard"></div>
+    <div class="side-board" id="sideBoard"></div>
+    <div class="numpad" id="numPad"></div>
+  </div>
+`;
 
-  row.forEach(([label, category, size]) => {
-    const button = document.createElement("button");
-    button.className = "key";
+function createKeyboardRows(rows, container) {
 
-    if (category) button.classList.add(category);
-    if (size) button.classList.add(size);
+  rows.forEach(row => {
 
-    button.textContent = label;
-    button.dataset.category = category || "letter";
-    button.dataset.key = label;
+    const rowElement = document.createElement("div");
+    rowElement.className = "key-row";
 
-    button.addEventListener("click", () => {
-      selectKey(button, label, category);
+    row.forEach(([label, category, size]) => {
+
+      const button = document.createElement("button");
+
+      button.className = "key";
+      button.textContent = label;
+      button.dataset.category = category || "letter";
+      button.dataset.key = label;
+
+      if (category) button.classList.add(category);
+      if (size) button.classList.add(size);
+
+      // Empty positions are used for spacing only
+      if (!label) {
+        button.style.visibility = "hidden";
+        button.disabled = true;
+      } else {
+        button.addEventListener("click", () => {
+          selectKey(button, label, category);
+        });
+      }
+
+      rowElement.appendChild(button);
     });
 
-    rowElement.appendChild(button);
+    container.appendChild(rowElement);
   });
+}
 
-  keyboard.appendChild(rowElement);
-});
+createKeyboardRows(mainRows, document.getElementById("mainBoard"));
+createKeyboardRows(sideRows, document.getElementById("sideBoard"));
+createKeyboardRows(numRows, document.getElementById("numPad"));
 
 
 // ---------- KEY SELECTION ----------
@@ -371,17 +435,19 @@ function selectKey(button, label, category) {
     numeric: "Numeric Keypad"
   };
 
-  let title = data?.title || label + " Key";
-  let group = data?.category || categoryNames[category] || "Keyboard Key";
+  const title = data?.title || label + " Key";
 
-  let description = data?.description ||
+  const group = data?.category ||
+    categoryNames[category] || "Keyboard Key";
+
+  const description = data?.description ||
     (category === "punctuation"
       ? "This key is used to type punctuation marks or symbols. Punctuation marks help make sentences clear and grammatically correct."
       : category === "numeric"
       ? "This key is part of the numeric keypad. It is useful for entering numbers and performing calculations."
       : "This is a character key used for typing text and symbols.");
 
-  let example = data?.example ||
+  const example = data?.example ||
     (category === "punctuation"
       ? "Try using this key while typing a sentence."
       : category === "numeric"
@@ -395,16 +461,25 @@ function selectKey(button, label, category) {
     group.toUpperCase();
 
   document.getElementById("infoTitle").textContent = title;
-  document.getElementById("infoDescription").textContent = description;
 
-  document.getElementById("infoExample").innerHTML =
-    "<strong>TRY IT:</strong> " + example;
+  document.getElementById("infoDescription").textContent =
+    description;
+
+  const exampleBox = document.getElementById("infoExample");
+
+  exampleBox.replaceChildren();
+
+  const strong = document.createElement("strong");
+  strong.textContent = "TRY IT: ";
+
+  exampleBox.append(strong, document.createTextNode(example));
 }
 
 
 // ---------- CATEGORY FILTER ----------
 
 document.querySelectorAll(".filter").forEach(filter => {
+
   filter.addEventListener("click", () => {
 
     document.querySelectorAll(".filter").forEach(f =>
@@ -485,6 +560,7 @@ const lessons = [
 const learningGrid = document.getElementById("learningGrid");
 
 lessons.forEach(lesson => {
+
   const card = document.createElement("article");
   card.className = "lesson-card";
 
@@ -493,24 +569,22 @@ lessons.forEach(lesson => {
     <h3>${lesson.title}</h3>
     <p>${lesson.text}</p>
     <div class="lesson-example">${lesson.example}</div>
-    <button data-category="${lesson.category}">
-      Explore these keys →
-    </button>
+    <button>Explore these keys →</button>
   `;
 
   card.querySelector("button").addEventListener("click", () => {
+
     document.querySelector('[data-page="explorer"]').click();
 
-    const filter = document.querySelector(
+    document.querySelector(
       `.filter[data-filter="${lesson.category}"]`
-    );
-
-    filter.click();
+    ).click();
 
     document.getElementById("keyboard").scrollIntoView({
       behavior: "smooth",
       block: "center"
     });
+
   });
 
   learningGrid.appendChild(card);
@@ -563,12 +637,14 @@ typingInput.addEventListener("input", () => {
   const typed = typingInput.value;
 
   if (!startTime && typed.length > 0) {
+
     startTime = Date.now();
 
     timerInterval = setInterval(() => {
       const seconds = Math.floor((Date.now() - startTime) / 1000);
       document.getElementById("timer").textContent = seconds + "s";
     }, 1000);
+
   }
 
   let correct = 0;
@@ -607,7 +683,8 @@ typingInput.addEventListener("input", () => {
 
   } else if (typed.length > target.length) {
 
-    message.textContent = "Check your typing. You entered extra characters.";
+    message.textContent =
+      "Check your typing. You entered extra characters.";
 
   } else if (target.startsWith(typed)) {
 
@@ -615,16 +692,22 @@ typingInput.addEventListener("input", () => {
 
   } else {
 
-    message.textContent = "Some characters do not match. Check your typing!";
+    message.textContent =
+      "Some characters do not match. Check your typing!";
   }
 });
 
 document.getElementById("nextPractice").addEventListener("click", () => {
+
   practiceIndex = (practiceIndex + 1) % practiceTexts.length;
   loadPractice();
+
 });
 
-document.getElementById("resetPractice").addEventListener("click", loadPractice);
+document.getElementById("resetPractice").addEventListener(
+  "click",
+  loadPractice
+);
 
 
 // ---------- QUIZ DATA ----------
@@ -770,6 +853,7 @@ function loadQuestion() {
         questionIndex === questions.length - 1
           ? "View Results →"
           : "Next Question →";
+
     });
 
     optionsContainer.appendChild(button);
@@ -787,6 +871,7 @@ nextQuestion.addEventListener("click", () => {
   } else {
     showResult();
   }
+
 });
 
 function showResult() {
@@ -816,6 +901,7 @@ function showResult() {
 }
 
 function restartQuiz() {
+
   questionIndex = 0;
   score = 0;
   answered = false;
