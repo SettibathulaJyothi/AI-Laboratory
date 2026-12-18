@@ -1,1 +1,1 @@
-https://settibathulajyothi.github.io/AI-Laboratory/Life%20Skills
+https://settibathulajyothi.github.io/AI-Laboratory/Life%20Skills/
