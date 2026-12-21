@@ -4,174 +4,291 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Life Skills Lab | Senior Edition</title>
+  <meta name="theme-color" content="#f6f8ff">
+  <title>LIFE SKILLS LAB | Learn. Choose. Grow.</title>
+  <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 </head>
 <body>
+
 <header class="topbar">
-  <a href="#" class="brand" data-page="home">
-    <span class="logo">🌱</span>
-    <span>LIFE SKILLS <b>LAB</b><small>THINK • CHOOSE • GROW</small></span>
+  <a href="#" class="brand" onclick="showPage('home');return false">
+    <span class="brand-icon">🌱</span>
+    <span>LIFE SKILLS <b>LAB</b></span>
   </a>
-  <div class="score">
-    <span>⭐ <b id="stars">0</b></span>
-    <span>🏅 <b id="level">Level 1</b></span>
+  <div class="top-right">
+    <span class="level-tag">CLASS 6–8</span>
+    <div class="star-count">⭐ <span id="topStars">0</span></div>
   </div>
 </header>
 
-<div class="layout">
+<div class="app-layout">
+
   <aside class="sidebar">
-    <div class="profile">
-      <div class="profile-icon">🎓</div>
-      <div><b>Senior Explorer</b><small>Classes 9–10</small></div>
-    </div>
-    <nav>
-      <button class="nav active" data-page="home">🏠 <span>Dashboard</span></button>
-      <button class="nav" data-page="decisions">🧠 <span>Decision Lab</span></button>
-      <button class="nav" data-page="stories">📖 <span>Real-Life Stories</span></button>
-      <button class="nav" data-page="challenges">🎯 <span>Quick Challenges</span></button>
-      <button class="nav" data-page="missions">⚡ <span>Daily Missions</span></button>
-      <button class="nav" data-page="progress">🌱 <span>My Progress</span></button>
-    </nav>
-    <div class="side-note">
-      <span>💡</span>
-      <b>Your choices matter.</b>
-      <p>Pause. Think. Choose wisely.</p>
+    <div class="side-heading">YOUR LEARNING SPACE</div>
+    <button class="nav-btn active" data-page="home">🏠 <span>Home</span></button>
+    <button class="nav-btn" data-page="situations">🎯 <span>Life Situations</span></button>
+    <button class="nav-btn" data-page="stories">📖 <span>Story Time</span></button>
+    <button class="nav-btn" data-page="challenges">⚡ <span>Quick Challenges</span></button>
+    <button class="nav-btn" data-page="daily">🌞 <span>Daily Habit</span></button>
+    <button class="nav-btn" data-page="garden">🌻 <span>Habit Garden</span></button>
+    <button class="nav-btn" data-page="progress">🏆 <span>My Progress</span></button>
+
+    <div class="sidebar-bottom">
+      <div class="mini-quote">"Small choices create a wonderful you!"</div>
+      <span>💚 Keep growing!</span>
     </div>
   </aside>
 
-  <main class="main">
+  <main class="main-content">
+
     <!-- HOME -->
     <section class="page active" id="home">
-      <div class="hero">
-        <div class="hero-copy">
-          <span class="eyebrow">WELCOME TO YOUR LIFE SKILLS LAB</span>
-          <h1>Life is full of choices.<br><span>Make yours count.</span></h1>
-          <p>Explore real situations. Test your thinking. Build skills for life.</p>
-          <button class="primary" data-page="decisions">Enter Decision Lab <span>→</span></button>
+      <div class="welcome-banner">
+        <div class="welcome-content">
+          <span class="eyebrow">YOUR PERSONAL GROWTH JOURNEY</span>
+          <h1>Hey, Future <span>Change-Maker!</span> 👋</h1>
+          <p>Learn to make thoughtful choices, respect others and become the best version of yourself.</p>
+          <button class="primary-btn" onclick="showPage('situations')">
+            Start Exploring <span>→</span>
+          </button>
         </div>
-        <div class="hero-image">
-          <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1000" alt="Students learning together">
-          <span class="image-tag">YOUR NEXT LEVEL STARTS HERE</span>
-        </div>
+        <div class="welcome-art">🌱</div>
+        <div class="banner-decoration decoration-one">✦</div>
+        <div class="banner-decoration decoration-two">✿</div>
       </div>
 
-      <div class="section-title">
-        <div><span class="eyebrow">YOUR LEARNING SPACE</span><h2>Choose your activity</h2></div>
-      </div>
-      <div class="activity-grid">
-        <button class="activity" data-page="decisions">
-          <span class="activity-icon">🧠</span><b>Decision Lab</b><small>Think through real situations</small><i>Explore →</i>
-        </button>
-        <button class="activity" data-page="stories">
-          <span class="activity-icon">📖</span><b>Real-Life Stories</b><small>Learn from everyday choices</small><i>Read →</i>
-        </button>
-        <button class="activity" data-page="challenges">
-          <span class="activity-icon">🎯</span><b>Quick Challenges</b><small>Test your thinking</small><i>Play →</i>
-        </button>
-        <button class="activity" data-page="missions">
-          <span class="activity-icon">⚡</span><b>Daily Missions</b><small>Practice one skill today</small><i>Start →</i>
-        </button>
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">LET'S LEARN SOMETHING NEW</span>
+          <h2>Your Learning Zones</h2>
+        </div>
+        <span class="small-note">Explore at your own pace ✨</span>
       </div>
 
-      <div class="dashboard-stats">
-        <div><span>⭐</span><small>Stars</small><b id="homeStars">0</b></div>
-        <div><span>🧠</span><small>Decisions explored</small><b id="homeDecisions">0</b></div>
-        <div><span>🎯</span><small>Challenges passed</small><b id="homeChallenges">0</b></div>
-        <div><span>⚡</span><small>Missions completed</small><b id="homeMissions">0</b></div>
+      <div class="zone-grid">
+        <article class="zone-card blue" onclick="showPage('situations')">
+          <div class="zone-icon">🎯</div>
+          <span class="zone-label">THINK & CHOOSE</span>
+          <h3>Life Situations</h3>
+          <p>What would you do in real-life situations?</p>
+          <span class="zone-link">Explore situations →</span>
+        </article>
+
+        <article class="zone-card purple" onclick="showPage('stories')">
+          <div class="zone-icon">📚</div>
+          <span class="zone-label">READ & UNDERSTAND</span>
+          <h3>Story Time</h3>
+          <p>Discover valuable lessons through stories.</p>
+          <span class="zone-link">Read stories →</span>
+        </article>
+
+        <article class="zone-card orange" onclick="showPage('challenges')">
+          <div class="zone-icon">⚡</div>
+          <span class="zone-label">TEST YOUR THINKING</span>
+          <h3>Quick Challenges</h3>
+          <p>Make smart choices in fun mini-games.</p>
+          <span class="zone-link">Take a challenge →</span>
+        </article>
+
+        <article class="zone-card green" onclick="showPage('daily')">
+          <div class="zone-icon">🌞</div>
+          <span class="zone-label">PRACTISE EVERY DAY</span>
+          <h3>Daily Habit</h3>
+          <p>One small action can make a big difference.</p>
+          <span class="zone-link">See today's habit →</span>
+        </article>
       </div>
-      <div class="quote"><span>💬</span><div><b>Think about it</b><p id="quoteText">Your habits shape your future. Start with one small choice.</p></div></div>
+
+      <div class="bottom-home-grid">
+        <div class="progress-card">
+          <div class="section-heading compact">
+            <div>
+              <span class="eyebrow">YOUR JOURNEY</span>
+              <h2>Learning Progress</h2>
+            </div>
+            <span class="progress-emoji">🚀</span>
+          </div>
+          <div class="progress-numbers">
+            <div><strong id="homeCompleted">0</strong><span>Activities done</span></div>
+            <div><strong id="homeStars">0 ⭐</strong><span>Stars collected</span></div>
+          </div>
+          <div class="progress-track"><div id="homeProgressBar"></div></div>
+          <p class="small-note" id="homeProgressText">Your journey starts here!</p>
+        </div>
+
+        <div class="thought-card">
+          <span class="eyebrow">A THOUGHT TO REMEMBER</span>
+          <div class="thought-icon">💡</div>
+          <h3>Discipline is choosing what is right, even when nobody is watching.</h3>
+          <p>Be responsible. Be respectful. Be yourself.</p>
+        </div>
+      </div>
     </section>
 
-    <!-- DECISION LAB -->
-    <section class="page" id="decisions">
+    <!-- SITUATIONS -->
+    <section class="page" id="situations">
       <div class="page-heading">
-        <span class="eyebrow">REAL SITUATIONS • SMART CHOICES</span>
-        <h1>Decision Lab 🧠</h1>
-        <p>Look at the situation. What would you do?</p>
+        <span class="eyebrow">REAL LIFE. REAL DECISIONS.</span>
+        <h1>What Would <span>You Do?</span> 🎯</h1>
+        <p>Read each situation carefully. Think before choosing your action!</p>
       </div>
-      <div class="filters" id="decisionFilters">
-        <button class="filter active" data-filter="all">All</button>
-        <button class="filter" data-filter="self">Self-management</button>
-        <button class="filter" data-filter="people">Relationships</button>
-        <button class="filter" data-filter="digital">Digital life</button>
-        <button class="filter" data-filter="school">School life</button>
-      </div>
-      <div class="decision-grid" id="decisionGrid"></div>
-    </section>
 
-    <!-- DECISION DETAIL -->
-    <section class="page" id="decisionDetail">
-      <button class="back" data-page="decisions">← All situations</button>
-      <div id="decisionContent"></div>
+      <div class="filter-row" id="categoryFilters">
+        <button class="filter-btn selected" data-category="All">All</button>
+        <button class="filter-btn" data-category="Classroom">🏫 Classroom</button>
+        <button class="filter-btn" data-category="Computer Lab">💻 Computer Lab</button>
+        <button class="filter-btn" data-category="School Life">🚶 School Life</button>
+        <button class="filter-btn" data-category="Friendship">🤝 Friendship</button>
+        <button class="filter-btn" data-category="Responsibility">🌱 Responsibility</button>
+      </div>
+
+      <div id="situationGrid" class="situation-grid"></div>
+
+      <div id="situationDetail" class="detail-panel hidden">
+        <button class="back-btn" onclick="closeSituation()">← Back to situations</button>
+        <div id="situationContent"></div>
+      </div>
     </section>
 
     <!-- STORIES -->
     <section class="page" id="stories">
       <div class="page-heading">
-        <span class="eyebrow">PAUSE • READ • REFLECT</span>
-        <h1>Real-Life Stories 📖</h1>
-        <p>Small stories. Big lessons.</p>
+        <span class="eyebrow">EVERY STORY HAS A LESSON</span>
+        <h1>Stories That <span>Inspire!</span> 📖</h1>
+        <p>Meet students, explore their experiences and discover what you can learn.</p>
       </div>
-      <div class="story-grid" id="storyGrid"></div>
-    </section>
-
-    <section class="page" id="storyDetail">
-      <button class="back" data-page="stories">← All stories</button>
-      <div id="storyContent"></div>
+      <div id="storyGrid" class="story-grid"></div>
+      <div id="storyReader" class="detail-panel hidden">
+        <button class="back-btn" onclick="closeStory()">← All stories</button>
+        <div id="storyContent"></div>
+      </div>
     </section>
 
     <!-- CHALLENGES -->
     <section class="page" id="challenges">
       <div class="page-heading">
-        <span class="eyebrow">THINK FAST • CHOOSE WISELY</span>
-        <h1>Quick Challenges 🎯</h1>
-        <p>Can you make the thoughtful choice?</p>
+        <span class="eyebrow">READY FOR A LITTLE TEST?</span>
+        <h1>Quick <span>Challenges!</span> ⚡</h1>
+        <p>Can you identify the most thoughtful action?</p>
       </div>
-      <div class="challenge-box" id="challengeBox"></div>
+      <div class="challenge-container">
+        <div class="challenge-top">
+          <span class="eyebrow">YOUR CHALLENGE</span>
+          <span id="challengeCounter">Question 1</span>
+        </div>
+        <div class="challenge-progress"><div id="challengeBar"></div></div>
+        <div id="challengeContent"></div>
+      </div>
     </section>
 
-    <!-- MISSIONS -->
-    <section class="page" id="missions">
+    <!-- DAILY -->
+    <section class="page" id="daily">
       <div class="page-heading">
-        <span class="eyebrow">ACTION STARTS TODAY</span>
-        <h1>Daily Missions ⚡</h1>
-        <p>Choose a mission. Try it in real life. Mark it complete.</p>
+        <span class="eyebrow">A BETTER YOU, ONE DAY AT A TIME</span>
+        <h1>Today's <span>Little Mission!</span> 🌞</h1>
+        <p>Not every change needs to be big. Start with one small action.</p>
       </div>
-      <div class="mission-feature">
-        <div class="mission-feature-image">
-          <img src="https://images.unsplash.com/photo-1490730141103-6cac27aaab94?w=900" alt="Sunrise">
+      <div class="daily-card">
+        <div class="daily-sun">☀️</div>
+        <span class="eyebrow">YOUR DAILY 5-MINUTE MISSION</span>
+        <h2 id="dailyTitle">A thoughtful habit starts here!</h2>
+        <p id="dailyDescription"></p>
+        <div class="daily-steps" id="dailySteps"></div>
+        <div class="reflection-box">
+          <h3>💭 Think about it</h3>
+          <p id="dailyReflection"></p>
         </div>
-        <div><span class="eyebrow">TODAY'S REMINDER</span><h2>Progress over perfection.</h2><p>Small actions, repeated daily, create strong habits.</p></div>
+        <button class="primary-btn" id="dailyComplete" onclick="completeDaily()">
+          I Practised This Today ✓
+        </button>
+        <p class="daily-feedback" id="dailyFeedback"></p>
       </div>
-      <div class="mission-grid" id="missionGrid"></div>
+      <p class="small-note centered">Remember: Practising a habit matters more than earning a star.</p>
+    </section>
+
+    <!-- GARDEN -->
+    <section class="page" id="garden">
+      <div class="page-heading">
+        <span class="eyebrow">YOUR GOOD HABITS ARE GROWING</span>
+        <h1>My Habit <span>Garden!</span> 🌻</h1>
+        <p>Every activity you complete helps your garden grow.</p>
+      </div>
+      <div class="garden-card">
+        <div class="garden-sky">
+          <div class="garden-sun">☀️</div>
+          <div class="garden-cloud cloud-a">☁️</div>
+          <div class="garden-cloud cloud-b">☁️</div>
+          <div id="gardenPlants" class="garden-plants">
+            <div class="plant">🌱</div>
+            <div class="plant">🌱</div>
+            <div class="plant">🌱</div>
+            <div class="plant">🌱</div>
+            <div class="plant">🌱</div>
+          </div>
+        </div>
+        <div class="garden-ground">
+          <h2 id="gardenTitle">Your garden is waiting!</h2>
+          <p id="gardenMessage">Complete your first activity to plant a seed.</p>
+        </div>
+      </div>
+      <div class="garden-stats">
+        <div><span>🌱</span><strong id="gardenSeeds">0</strong><small>Seeds planted</small></div>
+        <div><span>🌼</span><strong id="gardenFlowers">0</strong><small>Flowers grown</small></div>
+        <div><span>⭐</span><strong id="gardenPoints">0</strong><small>Stars earned</small></div>
+      </div>
     </section>
 
     <!-- PROGRESS -->
     <section class="page" id="progress">
       <div class="page-heading">
-        <span class="eyebrow">YOUR JOURNEY</span>
-        <h1>My Progress 🌱</h1>
-        <p>Every thoughtful action is progress.</p>
+        <span class="eyebrow">LOOK HOW FAR YOU HAVE COME</span>
+        <h1>My Growth <span>Journey!</span> 🏆</h1>
+        <p>Every thoughtful choice is a step forward.</p>
       </div>
-      <div class="progress-hero">
-        <div class="plant" id="plant">🌱</div>
-        <h2 id="progressTitle">Your growth journey begins!</h2>
-        <p id="progressMessage">Earn stars as you practice life skills.</p>
-        <div class="progress-track"><div id="progressBar"></div></div>
-        <small id="progressLabel">0 stars collected</small>
+      <div class="achievement-banner">
+        <div class="trophy">🏆</div>
+        <div>
+          <span class="eyebrow">YOUR CURRENT TITLE</span>
+          <h2 id="studentTitle">Curious Learner</h2>
+          <p id="studentMessage">Every great journey starts with curiosity.</p>
+        </div>
       </div>
-      <h2 class="subheading">Your achievements</h2>
-      <div class="achievement-grid" id="achievementGrid"></div>
+      <div class="stats-grid">
+        <div class="stat-card"><span>⭐</span><strong id="totalStars">0</strong><small>Total stars</small></div>
+        <div class="stat-card"><span>🎯</span><strong id="totalActivities">0</strong><small>Activities completed</small></div>
+        <div class="stat-card"><span>📖</span><strong id="totalStories">0</strong><small>Stories completed</small></div>
+        <div class="stat-card"><span>🌞</span><strong id="totalDaily">0</strong><small>Daily habits practised</small></div>
+      </div>
+      <div class="achievement-list">
+        <h2>My Achievements 🎖️</h2>
+        <div id="achievementItems"></div>
+      </div>
+      <div class="reflection-box">
+        <h3>🌈 A reminder for you</h3>
+        <p>You don't need to compare yourself with anyone. Try to become a little more thoughtful, responsible and kind every day.</p>
+      </div>
     </section>
+
+    <footer class="footer">
+      <span>🌱 LIFE SKILLS LAB</span>
+      <p>Learn with understanding. Grow with kindness. Shine with confidence.</p>
+    </footer>
   </main>
 </div>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<footer>🌱 LIFE SKILLS LAB <span>Skills for school. Skills for life.</span></footer>
+<nav class="mobile-nav">
+  <button data-page="home" class="active">🏠<small>Home</small></button>
+  <button data-page="situations">🎯<small>Situations</small></button>
+  <button data-page="challenges">⚡<small>Play</small></button>
+  <button data-page="daily">🌞<small>Daily</small></button>
+  <button data-page="progress">🏆<small>Progress</small></button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
 </body>
 </html>
